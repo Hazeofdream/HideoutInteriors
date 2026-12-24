@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>HideoutInteriors</AssemblyName>
     <RootNamespace>HideoutInteriors</RootNamespace>
-    <Version>1.2.0</Version>
+    <Version>2.0.0</Version>
     <Authors>JRS</Authors>
     <Company>JRS</Company>
     <Copyright>Copyright © 2026 JRS</Copyright>
