@@ -88,12 +88,15 @@ namespace HideoutInteriors
             }
         }
 
+        // The hideout's own world, not a raid's. Since 1.3.5 it's no HideoutGameWorld: it's known by its location.
+        internal static bool IsHideout(GameWorld world) => world != null && world.LocationId == "hideout";
+
         // The hideout's STYLE object, looked for every couple of seconds (never in a raid).
         private static GameObject FindStyle()
         {
             if (Time.unscaledTime < nextStyleLook) return null;
             nextStyleLook = Time.unscaledTime + 2;
-            if (Singleton<GameWorld>.Instantiated && !(Singleton<GameWorld>.Instance is HideoutGameWorld)) return null;
+            if (Singleton<GameWorld>.Instantiated && !IsHideout(Singleton<GameWorld>.Instance)) return null;
             if (!Singleton<HideoutRepresentation>.Instantiated) return null;
             return GameObject.Find("STYLE");
         }

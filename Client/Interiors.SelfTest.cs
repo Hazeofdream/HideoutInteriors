@@ -153,7 +153,7 @@ namespace HideoutInteriors
             TarkovApplication.Exist(out TarkovApplication app);
             app._menuOperation.OpenHideoutAtMainPointSync();
             float asked = Time.realtimeSinceStartup;
-            while (!(Singleton<GameWorld>.Instance is HideoutGameWorld && EFT.UI.Screens.EftScreenManager.Instance.CheckCurrentScreen(EFT.UI.Screens.EEftScreenType.Hideout)))
+            while (!(IsHideout(Singleton<GameWorld>.Instance) && EFT.UI.Screens.EftScreenManager.Instance.CheckCurrentScreen(EFT.UI.Screens.EEftScreenType.Hideout)))
             {
                 if (Time.realtimeSinceStartup - asked > 400) { Check("the hideout opened", false, "not after 400 s"); yield break; }
                 yield return Wait(1);

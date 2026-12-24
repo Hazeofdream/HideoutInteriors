@@ -126,7 +126,7 @@ namespace HideoutInteriors
             if (!ShowInRaids.Value || !Decorating.Value) return;
             if (!Singleton<GameWorld>.Instantiated) { raidWorld = null; return; }
             GameWorld world = Singleton<GameWorld>.Instance;
-            if (world == null || world is HideoutGameWorld) { raidWorld = null; return; }
+            if (world == null || IsHideout(world)) { raidWorld = null; return; }
             if (world != raidWorld) { raidWorld = world; raidLooks = 0; nextRaidLook = Time.unscaledTime + 6; }
             if (raidLooks >= 4 || Time.unscaledTime < nextRaidLook) return;
             // In co-op everyone has the host's: a player waits for it (until the host has had its chance to answer)
